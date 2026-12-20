@@ -13,22 +13,20 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Setup JDK
+      - name: Setup JDK 21
         uses: actions/setup-java@v4
         with:
-          distribution: temurin
-          # Controlli nel workflow originale se SimpMusic richiede 17 o 21
-          java-version: "17"
+          distribution: "microsoft"
+          java-version: "21"
 
       - name: Setup Gradle cache
         uses: gradle/actions/setup-gradle@v4
 
-      # Decommentare quando aggiungerà i file C++/JNI di Signalsmith Stretch
-      # - name: Install Android NDK and CMake
-      #   run: |
-      #     SDK_DIR="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
-      #     yes | "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" --licenses || true
-      #     "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" "ndk;27.2.12479018" "cmake;3.22.1"
+      - name: Install Android NDK and CMake
+        run: |
+          SDK_DIR="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          yes | "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" --licenses || true
+          "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" "ndk;27.2.12479018" "cmake;3.22.1"
 
       - name: Build androidApp Debug APK
         run: |
