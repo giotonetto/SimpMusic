@@ -18,7 +18,7 @@ jobs:
         with:
           distribution: temurin
           # Controlli nel workflow originale se SimpMusic richiede 17 o 21
-          java-version: "17"
+          java-version: "21"
 
       - name: Setup Gradle cache
         uses: gradle/actions/setup-gradle@v4
