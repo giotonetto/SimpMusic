@@ -1930,15 +1930,17 @@ fun NowPlayingBottomSheet(
                     }
                     Crossfade(targetState = setSleepTimerEnable) {
                         if (it) {
+                            val isPlaybackSpeedPitchDisabled =
+                                crossfadeEnabled == DataStoreManager.TRUE && getPlatform() == Platform.Desktop
                             ActionButton(
                                 icon = SimpIcons.Speed,
                                 text =
-                                    if (crossfadeEnabled != DataStoreManager.TRUE) {
+                                    if (!isPlaybackSpeedPitchDisabled) {
                                         Res.string.playback_speed_pitch
                                     } else {
                                         Res.string.playback_speed_pitch_disabled
                                     },
-                                enable = crossfadeEnabled != DataStoreManager.TRUE,
+                                enable = !isPlaybackSpeedPitchDisabled,
                             ) {
                                 changePlaybackSpeedPitch = true
                             }
